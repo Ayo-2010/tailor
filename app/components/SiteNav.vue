@@ -55,7 +55,7 @@ onBeforeUnmount(() => {
 
 <template>
   <header class="nav" :class="{ 'is-scrolled': scrolled, 'is-open': open }">
-    <a class="nav__brand" href="#top" aria-label="Washford Wears — home" @click="close">
+    <a class="nav__brand" href="/" aria-label="Washford Wears — home">
       <span class="nav__monogram" aria-hidden="true">W</span>
       <span class="nav__brand-text">
         <strong>Washford Wears</strong>
@@ -398,10 +398,10 @@ onBeforeUnmount(() => {
 
 .menu__nav a {
   display: grid;
-  grid-template-columns: 2.4rem 1fr auto;
+  grid-template-columns: 2rem 1fr auto;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.95rem 0;
+  gap: 0.65rem;
+  padding: 0.8rem 0;
   border-bottom: 1px solid var(--line-light);
   opacity: 0;
   transform: translateY(18px);
@@ -426,9 +426,9 @@ onBeforeUnmount(() => {
 
 .menu__label {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 8.5vw, 3.6rem);
-  line-height: 1;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.1rem, 3.6vw, 1.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
 .menu__nav a svg {

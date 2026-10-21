@@ -2,7 +2,7 @@
   <section id="services" class="section services" aria-labelledby="services-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow section-head__eyebrow" data-reveal>02 — What we do</p>
+        <p class="eyebrow section-head__eyebrow" data-reveal>What we do</p>
         <h2 id="services-title" class="display section-head__title" data-reveal>
           A wardrobe,<br /><em>considered.</em>
         </h2>
@@ -26,8 +26,8 @@
           :key="item.name"
           class="service"
           :class="item.class"
-          href="#booking"
-          :aria-label="`Enquire about ${item.name}`"
+          :href="item.href"
+          :aria-label="`Explore ${item.name}`"
           data-reveal
         >
           <div class="plate service__plate">
@@ -64,23 +64,30 @@
       <div class="also" data-reveal>
         <div class="also__head">
           <p class="eyebrow">Also in the atelier</p>
-          <span>06 — 10</span>
         </div>
-        <ul class="also__list">
-          <li v-for="item in also" :key="item.name">
-            <a href="#booking" :aria-label="`Enquire about ${item.name}`">
-              <span class="also__no">{{ item.no }}</span>
-              <span class="also__name">{{ item.name }}</span>
-              <span class="also__copy">{{ item.copy }}</span>
-              <span class="also__price">{{ item.price }}</span>
-              <span class="also__arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </span>
-            </a>
-          </li>
-        </ul>
+        <div class="also__grid">
+          <a
+            v-for="(item, index) in also"
+            :key="item.name"
+            :href="item.href"
+            class="also__item plate"
+            data-reveal
+            :style="{ '--delay': `${index * 70}ms` }"
+            :aria-label="`Explore ${item.name}`"
+          >
+            <div class="plate__inner">
+              <div class="also__media">
+                <img :src="item.image" :alt="item.alt" :width="item.width" :height="item.height" loading="lazy" decoding="async" />
+              </div>
+              <div class="also__body">
+                <span class="also__no">{{ item.no }}</span>
+                <h3 class="serif">{{ item.name }}</h3>
+                <p class="also__copy">{{ item.copy }}</p>
+                <span class="also__price">{{ item.price }}</span>
+              </div>
+            </div>
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -97,7 +104,8 @@ const signature = [
     alt: 'A man wearing a grey embroidered native outfit',
     width: 1000,
     height: 1250,
-    class: 'service--native'
+    class: 'service--native',
+    href: '/services/native-wears'
   },
   {
     no: '02',
@@ -108,7 +116,8 @@ const signature = [
     alt: 'A man wearing a peach agbada with gold embroidery',
     width: 1000,
     height: 1250,
-    class: 'service--agbada'
+    class: 'service--agbada',
+    href: '/services/agbada'
   },
   {
     no: '03',
@@ -119,7 +128,8 @@ const signature = [
     alt: 'A man wearing a tailored yellow kaftan',
     width: 1000,
     height: 1250,
-    class: 'service--kaftan'
+    class: 'service--kaftan',
+    href: '/services/kaftan'
   },
   {
     no: '04',
@@ -130,7 +140,8 @@ const signature = [
     alt: 'A man in a tailored blue corporate outfit',
     width: 1000,
     height: 1300,
-    class: 'service--corporate'
+    class: 'service--corporate',
+    href: '/services/corporate'
   },
   {
     no: '05',
@@ -141,7 +152,8 @@ const signature = [
     alt: 'Two men wearing cream tailored suits',
     width: 1200,
     height: 900,
-    class: 'service--wedding'
+    class: 'service--wedding',
+    href: '/services/wedding'
   }
 ]
 
@@ -150,31 +162,56 @@ const also = [
     no: '06',
     name: 'Shirt & trousers',
     copy: 'Everyday tailoring, built around your posture.',
-    price: 'From ₦30,000'
+    price: 'From ₦30,000',
+    image: '/images/shirt-cream.jpg',
+    alt: 'Cream patterned shirt',
+    width: 1000,
+    height: 1250,
+    href: '/services/shirt-trousers'
   },
   {
     no: '07',
     name: 'Joggers & hoodie',
     copy: 'Relaxed pieces, precisely shaped.',
-    price: 'On request'
+    price: 'On request',
+    image: '/images/fitting.jpg',
+    alt: 'Tailor fitting a garment',
+    width: 1200,
+    height: 900,
+    href: '/services/joggers-hoodie'
   },
   {
     no: '08',
     name: 'Fila Yoruba',
     copy: 'Hand-beaded or plain, made to finish the look.',
-    price: 'From ₦7,500'
+    price: 'From ₦7,500',
+    image: '/images/native-duo.jpg',
+    alt: 'Men wearing fila caps',
+    width: 1200,
+    height: 900,
+    href: '/services/fila-yoruba'
   },
   {
     no: '09',
     name: 'Ready to wear',
     copy: 'Limited pieces, available in standard sizes.',
-    price: 'On request'
+    price: 'On request',
+    image: '/images/atelier-rack.jpg',
+    alt: 'Garments on rack',
+    width: 1000,
+    height: 1300,
+    href: '/services/ready-to-wear'
   },
   {
     no: '10',
     name: 'Style consultation',
     copy: 'A wardrobe review, honest advice, no obligation.',
-    price: 'Complimentary'
+    price: 'Complimentary',
+    image: '/images/fabric-rolls.jpg',
+    alt: 'Fabric selection',
+    width: 1000,
+    height: 1250,
+    href: '/services/style-consultation'
   }
 ]
 </script>
@@ -292,12 +329,14 @@ const also = [
 
 .service__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.35rem 1rem;
 }
 
 .service__head h3 {
+  min-width: 0;
   font-size: clamp(1.25rem, 1.5vw, 1.5rem);
   line-height: 1.1;
 }
@@ -349,7 +388,7 @@ const also = [
   transform: translate(2px, -2px);
 }
 
-/* ---------- also list ---------- */
+/* ---------- also grid ---------- */
 
 .also {
   margin-top: clamp(3rem, 6vw, 5rem);
@@ -370,155 +409,139 @@ const also = [
   color: var(--muted);
 }
 
-.also__list {
-  border-top: 1px solid var(--line);
-}
-
-.also__list li {
-  border-bottom: 1px solid var(--line);
-}
-
-.also__list a {
+.also__grid {
   display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1.1fr) minmax(0, 1.6fr) auto 2.25rem;
-  align-items: center;
-  gap: 1rem;
-  padding: 1.05rem 0.85rem;
-  border-radius: 0.75rem;
-  transition:
-    background-color 0.5s var(--ease-soft),
-    padding 0.5s var(--ease);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(0.85rem, 1.5vw, 1.25rem);
+  margin-top: clamp(1.5rem, 3vw, 2rem);
 }
 
-.also__list a:hover {
-  padding-inline: 1.25rem;
-  background: rgba(255, 255, 255, 0.4);
+.also__item {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 300px;
+  text-decoration: none;
+  transition: box-shadow 0.6s var(--ease-soft);
+}
+
+.also__item:hover {
+  box-shadow: 0 45px 80px -55px rgba(23, 18, 15, 0.75);
+}
+
+.also__item .plate__inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--paper-soft);
+}
+
+.also__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--paper-deep);
+}
+
+.also__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(23, 18, 15, 0.3), transparent 45%);
+  opacity: 0.6;
+  transition: opacity 0.6s var(--ease-soft);
+}
+
+.also__item:hover .also__media::after {
+  opacity: 0.25;
+}
+
+.also__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.1s var(--ease);
+}
+
+.also__item:hover .also__media img {
+  transform: scale(1.045);
+}
+
+.also__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.15rem 1.25rem 1.25rem;
+  justify-content: space-between;
 }
 
 .also__no {
-  font-size: 0.58rem;
+  font-size: 0.54rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   color: var(--gold);
 }
 
-.also__name {
-  font-family: var(--font-display);
-  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
-  line-height: 1.15;
-  letter-spacing: -0.015em;
+.also__body h3 {
+  margin-top: 0.45rem;
+  font-size: 1.15rem;
+  line-height: 1.1;
 }
 
 .also__copy {
-  font-size: 0.8rem;
+  margin-top: 0.45rem;
+  font-size: 0.76rem;
+  line-height: 1.55;
   color: var(--muted);
 }
 
 .also__price {
-  font-size: 0.58rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.54rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--muted);
-  white-space: nowrap;
+  color: var(--gold);
+  transition: color 0.4s var(--ease-soft);
 }
 
-.also__arrow {
-  display: grid;
-  place-items: center;
-  width: 2.1rem;
-  height: 2.1rem;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  transition:
-    background-color 0.5s var(--ease-soft),
-    border-color 0.5s var(--ease-soft),
-    color 0.4s var(--ease-soft),
-    transform 0.5s var(--ease);
+.also__item:hover .also__price {
+  color: var(--ink);
 }
 
-.also__arrow svg {
-  width: 0.8rem;
-  height: 0.8rem;
-}
-
-.also__list a:hover .also__arrow {
-  transform: translate(2px, -2px);
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--paper);
-}
-
-@media (max-width: 1000px) {
-  .service--native {
-    grid-column: span 12;
-  }
-
-  .service--agbada,
-  .service--kaftan,
-  .service--corporate,
-  .service--wedding {
-    grid-column: span 6;
-  }
-
-  .service--native .service__media,
-  .service--agbada .service__media {
-    aspect-ratio: 16 / 10;
-  }
-
-  .service--kaftan .service__media,
-  .service--corporate .service__media,
-  .service--wedding .service__media {
-    aspect-ratio: 4 / 3.4;
-  }
-
-  .also__list a {
-    grid-template-columns: 2rem minmax(0, 1fr) auto 2rem;
-  }
-
-  .also__copy {
-    display: none;
+@media (max-width: 1200px) {
+  .also__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
+@media (max-width: 800px) {
+  .also__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .also__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* On phones the hero already presents the services, so hide the
+   duplicated "What we do" block and signature grid. */
 @media (max-width: 640px) {
-  .service--agbada,
-  .service--kaftan,
-  .service--corporate,
-  .service--wedding {
-    grid-column: span 12;
-  }
-
-  .service--kaftan .service__media,
-  .service--corporate .service__media,
-  .service--wedding .service__media {
-    aspect-ratio: 16 / 11;
-  }
-
-  .service__head {
-    gap: 0.6rem;
-  }
-
-  .service__head h3 {
-    font-size: 1.3rem;
-  }
-
-  .service__price {
-    font-size: 0.52rem;
-  }
-
-  .also__list a {
-    grid-template-columns: 1.6rem minmax(0, 1fr) auto;
-    gap: 0.6rem;
-    padding-inline: 0.25rem;
-  }
-
-  .also__arrow {
+  .services .section-head,
+  .services__grid {
     display: none;
   }
 
-  .also__price {
-    font-size: 0.52rem;
+  .also {
+    margin-top: 0;
   }
 }
 </style>

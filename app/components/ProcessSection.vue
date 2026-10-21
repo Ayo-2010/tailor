@@ -173,6 +173,11 @@ const steps = [
 }
 
 @media (max-width: 900px) {
+  .process__head {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
   .process__head > div,
   .process__head .lede {
     grid-column: 1 / -1;

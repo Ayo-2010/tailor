@@ -1,13 +1,6 @@
 <template>
   <div class="page">
-    <PageHero
-      title="What we do"
-      subtitle="A wardrobe, considered."
-      lead="Ten ways to be unmistakably yourself — from the boardroom to the bridegroom's line-up."
-      eyebrow="02 — Services"
-      :image="heroImage"
-      :alt="heroAlt"
-    />
+    <ServicesHero />
     <ServicesSection />
     <ProcessSection />
     <PricingSection />
@@ -18,15 +11,12 @@
 </template>
 
 <script setup lang="ts">
-const heroImage = '/images/native-grey.jpg'
-const heroAlt = 'A man wearing a grey embroidered native outfit'
-
 useSeoMeta({
   title: 'Services — Washford Wears',
   description: 'Agbada, kaftan, native wears, corporate tailoring, wedding ensembles, Fila Yoruba and ready to wear. Bespoke tailoring in Lagos, Nigeria.',
   ogTitle: 'Services — Washford Wears',
   ogDescription: 'Ten ways to be unmistakably yourself. Agbada, kaftan, native, corporate, wedding and more.',
-  ogImage: heroImage,
+  ogImage: '/images/native-grey.jpg',
   ogType: 'website'
 })
 </script>

@@ -157,6 +157,11 @@ const quotes = [
 }
 
 @media (max-width: 920px) {
+  .testimonials__head {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
   .testimonials__title,
   .testimonials__lede {
     grid-column: 1 / -1;

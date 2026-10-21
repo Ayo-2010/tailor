@@ -3,7 +3,7 @@
     <div class="wrap">
       <div class="footer__top">
         <div class="footer__brand">
-          <a class="footer__brand-link" href="#top" aria-label="Washford Wears — back to top">
+          <a class="footer__brand-link" href="/" aria-label="Washford Wears — home">
             <span class="footer__monogram" aria-hidden="true">W</span>
             <span class="footer__brand-text">
               <strong>Washford Wears</strong>

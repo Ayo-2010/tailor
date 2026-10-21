@@ -43,13 +43,14 @@
                 loading="lazy"
                 decoding="async"
               />
+              <span class="lookbook__scrim" aria-hidden="true" />
               <span class="lookbook__view">View</span>
+              <span class="lookbook__caption">
+                <span class="lookbook__title">{{ item.title }}</span>
+                <span class="lookbook__cat">{{ item.category }}</span>
+              </span>
             </span>
           </button>
-          <figcaption>
-            <span>{{ item.title }}</span>
-            <span class="lookbook__cat">{{ item.category }}</span>
-          </figcaption>
         </figure>
       </div>
     </div>
@@ -230,6 +231,7 @@ onBeforeUnmount(() => {
 }
 
 .lookbook__item {
+  position: relative;
   flex: 0 0 clamp(250px, 29vw, 380px);
   scroll-snap-align: start;
 }
@@ -264,6 +266,24 @@ onBeforeUnmount(() => {
   transform: scale(1.04);
 }
 
+.lookbook__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    rgba(18, 13, 10, 0.88) 0%,
+    rgba(18, 13, 10, 0.38) 34%,
+    rgba(18, 13, 10, 0) 62%
+  );
+  pointer-events: none;
+  transition: opacity 0.5s var(--ease-soft);
+}
+
+.lookbook__figure:hover .lookbook__scrim {
+  opacity: 0.82;
+}
+
 .lookbook__view {
   position: absolute;
   top: 1rem;
@@ -272,42 +292,53 @@ onBeforeUnmount(() => {
   padding: 0.35rem 0.7rem;
   border: 1px solid rgba(250, 247, 240, 0.34);
   border-radius: 999px;
-  background: rgba(23, 18, 15, 0.28);
+  background: rgba(23, 18, 15, 0.3);
   color: var(--paper-soft);
   font-size: 0.5rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  opacity: 0;
-  transform: translateY(-4px);
   transition:
-    opacity 0.45s var(--ease-soft),
-    transform 0.45s var(--ease);
+    background-color 0.45s var(--ease-soft),
+    border-color 0.45s var(--ease-soft),
+    color 0.45s var(--ease-soft);
 }
 
 .lookbook__figure:hover .lookbook__view {
-  opacity: 1;
-  transform: translateY(0);
+  border-color: var(--paper-soft);
+  background: var(--paper-soft);
+  color: var(--ink);
 }
 
-.lookbook__item figcaption {
+.lookbook__caption {
+  position: absolute;
+  left: 0.95rem;
+  right: 0.95rem;
+  bottom: 0.85rem;
+  z-index: 3;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 0.8rem 0.2rem 0;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+
+.lookbook__title {
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: 1.1rem;
+  line-height: 1.15;
   letter-spacing: -0.01em;
+  color: var(--paper-soft);
 }
 
 .lookbook__cat {
+  flex: 0 0 auto;
   font-family: var(--font-sans);
   font-size: 0.5rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--gold-soft);
 }
 
 .lookbook__controls {

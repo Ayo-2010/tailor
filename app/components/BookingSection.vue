@@ -432,6 +432,11 @@ const submit = () => {
 }
 
 @media (max-width: 1000px) {
+  .booking__grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
   .booking__intro,
   .booking__panel {
     grid-column: 1 / -1;

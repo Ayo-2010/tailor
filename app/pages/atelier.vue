@@ -1,6 +1,6 @@
 <template>
   <div class="page">
-    <HeroSection :is-page="true" />
+    <AtelierHero />
     <AtelierSection />
     <TestimonialsSection />
     <FaqSection />
