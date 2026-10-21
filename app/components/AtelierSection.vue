@@ -8,7 +8,7 @@
           <figure class="atelier__portrait plate" data-reveal style="--delay: 120ms">
             <div class="plate__inner">
               <img
-                src="/images/fabric-rolls.jpg"
+                :src="asset('/images/fabric-rolls.jpg')"
                 alt="A library of colourful fabrics stacked in the Washford Wears atelier"
                 width="1000"
                 height="1250"
@@ -69,7 +69,7 @@
         <figure class="atelier__tech-media plate" data-reveal>
           <div class="plate__inner">
             <img
-              src="/images/atelier-table.jpg"
+              :src="asset('/images/atelier-table.jpg')"
               alt="A tailor's worktable with fabric, thread and a paper pattern"
               width="1200"
               height="900"

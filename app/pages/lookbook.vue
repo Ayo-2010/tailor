@@ -14,7 +14,7 @@ useSeoMeta({
   description: 'Recent commissions photographed in Lagos. Agbada, kaftan, native wear, corporate and wedding ensembles — real life, real fit.',
   ogTitle: 'Lookbook — Washford Wears',
   ogDescription: 'A selection of recent commissions. Photographed in Lagos, made for real life.',
-  ogImage: '/images/agbada-white.jpg',
+  ogImage: asset('/images/agbada-white.jpg'),
   ogType: 'website'
 })
 </script>

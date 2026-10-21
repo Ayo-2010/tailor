@@ -19,7 +19,7 @@
         <figure class="service-hero__detail plate" data-reveal style="--delay: 180ms">
           <div class="plate__inner">
             <img
-              src="/images/detail-cuff.jpg"
+              :src="asset('/images/detail-cuff.jpg')"
               alt="Close-up of hand-stitched detail"
               width="1000"
               height="1250"
@@ -37,7 +37,7 @@
       <div class="service-hero__copy">
         <p class="eyebrow" data-reveal>{{ service.kicker }}</p>
         <h1 id="service-hero-title" class="display display--xl service-hero__title" data-reveal style="--delay: 80ms">
-          {{ service.name }}<br /><em>considered.</em>
+          {{ service.name }}<br /><em>{{ service.headline }}</em>
         </h1>
         <p class="service-hero__lede" data-reveal style="--delay: 180ms">
           {{ service.description }}
@@ -53,14 +53,14 @@
           </div>
         </div>
 
-        <a class="btn service-hero__cta" href="/visit" data-reveal style="--delay: 340ms">
+        <NuxtLink class="btn service-hero__cta" to="/visit" data-reveal style="--delay: 340ms">
           Book a fitting
           <span class="btn__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none">
               <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </span>
-        </a>
+        </NuxtLink>
       </div>
     </div>
   </section>

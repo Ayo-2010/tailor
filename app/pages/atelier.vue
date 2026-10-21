@@ -14,7 +14,7 @@ useSeoMeta({
   description: 'Inside the Washford Wears atelier in Lagos. Where cloth meets craft, and every piece begins with a paper pattern drafted to your measurements.',
   ogTitle: 'The Atelier — Washford Wears',
   ogDescription: 'Inside the Lagos workroom. Old-world craft, new-world precision.',
-  ogImage: '/images/atelier-table.jpg',
+  ogImage: asset('/images/atelier-table.jpg'),
   ogType: 'website'
 })
 </script>

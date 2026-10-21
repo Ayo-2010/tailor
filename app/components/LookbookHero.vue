@@ -5,7 +5,7 @@
         <figure class="hero__main-figure plate">
           <div class="plate__inner">
             <img
-              src="/images/agbada-white.jpg"
+              :src="asset('/images/agbada-white.jpg')"
               alt="A man wearing a white agbada with silver embroidery"
               width="1000"
               height="1300"
@@ -19,7 +19,7 @@
         <figure class="hero__detail-figure plate" data-reveal style="--delay: 280ms">
           <div class="plate__inner">
             <img
-              src="/images/kaftan-yellow.jpg"
+              :src="asset('/images/kaftan-yellow.jpg')"
               alt="A man wearing a yellow tailored kaftan"
               width="1000"
               height="1250"
@@ -55,14 +55,14 @@
         </p>
 
         <div class="hero__actions" data-reveal style="--delay: 260ms">
-          <a class="btn" href="/lookbook">
+          <NuxtLink class="btn" to="/lookbook">
             Enter the gallery
             <span class="btn__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none">
                 <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </span>
-          </a>
+          </NuxtLink>
           <a class="btn btn--ghost" href="https://instagram.com/washford_wears" target="_blank" rel="noopener">
             More on Instagram
           </a>

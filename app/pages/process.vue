@@ -15,7 +15,7 @@ useSeoMeta({
   description: 'Four fittings, one signature. From conversation to measure, build to fit — bespoke tailoring with no guesswork.',
   ogTitle: 'The Process — Washford Wears',
   ogDescription: 'Four fittings. One signature. No guesswork, no rushed corners.',
-  ogImage: '/images/fabric-rolls.jpg',
+  ogImage: asset('/images/fabric-rolls.jpg'),
   ogType: 'website'
 })
 </script>

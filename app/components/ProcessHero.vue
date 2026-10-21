@@ -15,7 +15,7 @@
       <aside class="hero__visual" aria-hidden="true">
         <div class="hero__visual-inner" data-reveal style="--delay: 240ms">
           <img
-            src="/images/fabric-rolls.jpg"
+            :src="asset('/images/fabric-rolls.jpg')"
             alt="Fabric library — the raw material of every commission"
             width="1000"
             height="1250"
@@ -57,7 +57,7 @@
         <div class="hero__note-body">
           <p class="hero__note-lead">On a deadline?</p>
           <p class="hero__note-copy">
-            Express timelines are available on request — <a class="link-line" href="/visit">ask us</a>.
+            Express timelines are available on request — <NuxtLink class="link-line" to="/visit">ask us</NuxtLink>.
           </p>
         </div>
       </div>

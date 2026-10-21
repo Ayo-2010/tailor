@@ -55,27 +55,27 @@ onBeforeUnmount(() => {
 
 <template>
   <header class="nav" :class="{ 'is-scrolled': scrolled, 'is-open': open }">
-    <a class="nav__brand" href="/" aria-label="Washford Wears — home">
+    <NuxtLink class="nav__brand" to="/" aria-label="Washford Wears — home">
       <span class="nav__monogram" aria-hidden="true">W</span>
       <span class="nav__brand-text">
         <strong>Washford Wears</strong>
         <small>The Tech Tailor</small>
       </span>
-    </a>
+    </NuxtLink>
 
     <nav class="nav__links" aria-label="Primary">
-      <a v-for="link in links" :key="link.href" :href="link.href">{{ link.label }}</a>
+      <NuxtLink v-for="link in links" :key="link.href" :to="link.href">{{ link.label }}</NuxtLink>
     </nav>
 
     <div class="nav__actions">
-      <a class="nav__book" href="/visit" @click="close">
+      <NuxtLink class="nav__book" to="/visit" @click="close">
         <span>Book a fitting</span>
         <span class="nav__book-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none">
             <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </span>
-      </a>
+      </NuxtLink>
       <button
         class="nav__burger"
         type="button"
@@ -101,10 +101,10 @@ onBeforeUnmount(() => {
     <div class="menu__inner">
       <p class="menu__eyebrow">Menu — Washford Wears</p>
       <nav class="menu__nav" aria-label="Mobile">
-        <a
+        <NuxtLink
           v-for="(link, index) in links"
           :key="link.href"
-          :href="link.href"
+          :to="link.href"
           :style="{ '--i': index }"
           @click="close"
         >
@@ -113,7 +113,7 @@ onBeforeUnmount(() => {
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
-        </a>
+        </NuxtLink>
       </nav>
 
       <div class="menu__foot">

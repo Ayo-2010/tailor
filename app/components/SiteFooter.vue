@@ -3,13 +3,13 @@
     <div class="wrap">
       <div class="footer__top">
         <div class="footer__brand">
-          <a class="footer__brand-link" href="/" aria-label="Washford Wears — home">
+          <NuxtLink class="footer__brand-link" to="/" aria-label="Washford Wears — home">
             <span class="footer__monogram" aria-hidden="true">W</span>
             <span class="footer__brand-text">
               <strong>Washford Wears</strong>
               <small>The Tech Tailor</small>
             </span>
-          </a>
+          </NuxtLink>
           <p class="footer__blurb">
             Bespoke agbada, native wear and corporate tailoring. Cut by hand in Lagos,
             finished for wherever you're going.
@@ -24,20 +24,20 @@
 
         <nav class="footer__col" aria-label="Explore">
           <p>Explore</p>
-          <a href="/atelier">The atelier</a>
-          <a href="/services">Services</a>
-          <a href="/process">Process</a>
-          <a href="/lookbook">Lookbook</a>
-          <a href="/pricing">Pricing</a>
+          <NuxtLink to="/atelier">The atelier</NuxtLink>
+          <NuxtLink to="/services">Services</NuxtLink>
+          <NuxtLink to="/process">Process</NuxtLink>
+          <NuxtLink to="/lookbook">Lookbook</NuxtLink>
+          <NuxtLink to="/pricing">Pricing</NuxtLink>
         </nav>
 
         <nav class="footer__col" aria-label="Services">
           <p>Services</p>
-          <a href="/services">Agbada</a>
-          <a href="/services">Native wears</a>
-          <a href="/services">Kaftan</a>
-          <a href="/services">Corporate</a>
-          <a href="/services">Wedding ensembles</a>
+          <NuxtLink to="/services">Agbada</NuxtLink>
+          <NuxtLink to="/services">Native wears</NuxtLink>
+          <NuxtLink to="/services">Kaftan</NuxtLink>
+          <NuxtLink to="/services">Corporate</NuxtLink>
+          <NuxtLink to="/services">Wedding ensembles</NuxtLink>
         </nav>
 
         <div class="footer__col">
@@ -49,7 +49,7 @@
             Mon – Sat · 9:00 – 18:00<br />
             By appointment
           </p>
-          <a class="footer__book" href="/visit">Book a fitting</a>
+          <NuxtLink class="footer__book" to="/visit">Book a fitting</NuxtLink>
         </div>
       </div>
 

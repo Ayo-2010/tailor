@@ -5,7 +5,7 @@
         <figure class="hero__main-figure plate">
           <div class="plate__inner">
             <img
-              src="/images/native-duo.jpg"
+              :src="asset('/images/native-duo.jpg')"
               alt="Two men in coordinated native outfits and caps"
               width="1200"
               height="900"
@@ -18,7 +18,7 @@
         <figure class="hero__detail-figure plate" data-reveal style="--delay: 280ms">
           <div class="plate__inner">
             <img
-              src="/images/detail-cuff.jpg"
+              :src="asset('/images/detail-cuff.jpg')"
               alt="Close-up of hand-stitched buttonhole"
               width="1000"
               height="1250"
@@ -53,10 +53,10 @@
         </p>
 
         <div class="hero__highlights">
-          <a
+          <NuxtLink
             v-for="(item, index) in highlights"
             :key="item.name"
-            :href="item.href"
+            :to="item.href"
             class="hero__highlight plate"
             data-reveal
             :style="{ '--delay': `${260 + index * 70}ms` }"
@@ -72,15 +72,15 @@
                 <span class="hero__highlight-price">{{ item.price }}</span>
               </div>
             </div>
-          </a>
+          </NuxtLink>
         </div>
 
-        <a class="hero__cta link-line" href="/services" data-reveal style="--delay: 400ms">
+        <NuxtLink class="hero__cta link-line" to="/services" data-reveal style="--delay: 400ms">
           View all ten services
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
-        </a>
+        </NuxtLink>
       </div>
     </div>
   </section>
@@ -92,7 +92,7 @@ const highlights = [
     name: 'Native wears',
     copy: 'Agbada, kaftan and native sets, cut to your frame.',
     price: 'From ₦45,000',
-    image: '/images/native-grey.jpg',
+    image: asset('/images/native-grey.jpg'),
     alt: 'Grey embroidered native outfit',
     href: '/services/native-wears'
   },
@@ -100,7 +100,7 @@ const highlights = [
     name: 'Agbada',
     copy: 'Sculpted volume, hand embroidery, drape that holds.',
     price: 'From ₦70,000',
-    image: '/images/native-peach.jpg',
+    image: asset('/images/native-peach.jpg'),
     alt: 'Peach agbada with gold embroidery',
     href: '/services/agbada'
   },
@@ -108,7 +108,7 @@ const highlights = [
     name: 'Corporate',
     copy: 'Shirts, trousers and two-pieces with a sharper line.',
     price: 'From ₦30,000',
-    image: '/images/suit-blue.jpg',
+    image: asset('/images/suit-blue.jpg'),
     alt: 'Blue corporate suit',
     href: '/services/corporate'
   },
@@ -116,7 +116,7 @@ const highlights = [
     name: 'Wedding ensembles',
     copy: 'For grooms, groomsmen and the family who must match.',
     price: 'Bespoke quote',
-    image: '/images/suit-cream-duo.jpg',
+    image: asset('/images/suit-cream-duo.jpg'),
     alt: 'Two men in cream suits',
     href: '/services/wedding'
   }

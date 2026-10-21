@@ -21,12 +21,12 @@
       </div>
 
       <div class="services__grid">
-        <a
+        <NuxtLink
           v-for="item in signature"
           :key="item.name"
           class="service"
           :class="item.class"
-          :href="item.href"
+          :to="item.href"
           :aria-label="`Explore ${item.name}`"
           data-reveal
         >
@@ -58,7 +58,7 @@
               </div>
             </div>
           </div>
-        </a>
+        </NuxtLink>
       </div>
 
       <div class="also" data-reveal>
@@ -66,10 +66,10 @@
           <p class="eyebrow">Also in the atelier</p>
         </div>
         <div class="also__grid">
-          <a
+          <NuxtLink
             v-for="(item, index) in also"
             :key="item.name"
-            :href="item.href"
+            :to="item.href"
             class="also__item plate"
             data-reveal
             :style="{ '--delay': `${index * 70}ms` }"
@@ -86,7 +86,7 @@
                 <span class="also__price">{{ item.price }}</span>
               </div>
             </div>
-          </a>
+          </NuxtLink>
         </div>
       </div>
     </div>
@@ -100,7 +100,7 @@ const signature = [
     name: 'Native wears',
     copy: 'Agbada, kaftan and native sets, cut to your frame and finished with intent.',
     price: 'From ₦45,000',
-    image: '/images/native-grey.jpg',
+    image: asset('/images/native-grey.jpg'),
     alt: 'A man wearing a grey embroidered native outfit',
     width: 1000,
     height: 1250,
@@ -112,7 +112,7 @@ const signature = [
     name: 'Agbada',
     copy: 'Sculpted volume, hand embroidery and a drape that holds its own.',
     price: 'From ₦70,000',
-    image: '/images/native-peach.jpg',
+    image: asset('/images/native-peach.jpg'),
     alt: 'A man wearing a peach agbada with gold embroidery',
     width: 1000,
     height: 1250,
@@ -124,7 +124,7 @@ const signature = [
     name: 'Kaftan',
     copy: 'Quiet luxury for the days you want to look effortless.',
     price: 'From ₦45,000',
-    image: '/images/kaftan-yellow.jpg',
+    image: asset('/images/kaftan-yellow.jpg'),
     alt: 'A man wearing a tailored yellow kaftan',
     width: 1000,
     height: 1250,
@@ -136,7 +136,7 @@ const signature = [
     name: 'Corporate',
     copy: 'Shirts, trousers and two-piece suits with a sharper line.',
     price: 'From ₦30,000',
-    image: '/images/suit-blue.jpg',
+    image: asset('/images/suit-blue.jpg'),
     alt: 'A man in a tailored blue corporate outfit',
     width: 1000,
     height: 1300,
@@ -148,7 +148,7 @@ const signature = [
     name: 'Wedding ensembles',
     copy: 'For grooms, groomsmen and the family who must match the moment.',
     price: 'Bespoke quote',
-    image: '/images/suit-cream-duo.jpg',
+    image: asset('/images/suit-cream-duo.jpg'),
     alt: 'Two men wearing cream tailored suits',
     width: 1200,
     height: 900,
@@ -163,7 +163,7 @@ const also = [
     name: 'Shirt & trousers',
     copy: 'Everyday tailoring, built around your posture.',
     price: 'From ₦30,000',
-    image: '/images/shirt-cream.jpg',
+    image: asset('/images/shirt-cream.jpg'),
     alt: 'Cream patterned shirt',
     width: 1000,
     height: 1250,
@@ -174,7 +174,7 @@ const also = [
     name: 'Joggers & hoodie',
     copy: 'Relaxed pieces, precisely shaped.',
     price: 'On request',
-    image: '/images/fitting.jpg',
+    image: asset('/images/fitting.jpg'),
     alt: 'Tailor fitting a garment',
     width: 1200,
     height: 900,
@@ -185,7 +185,7 @@ const also = [
     name: 'Fila Yoruba',
     copy: 'Hand-beaded or plain, made to finish the look.',
     price: 'From ₦7,500',
-    image: '/images/native-duo.jpg',
+    image: asset('/images/native-duo.jpg'),
     alt: 'Men wearing fila caps',
     width: 1200,
     height: 900,
@@ -196,7 +196,7 @@ const also = [
     name: 'Ready to wear',
     copy: 'Limited pieces, available in standard sizes.',
     price: 'On request',
-    image: '/images/atelier-rack.jpg',
+    image: asset('/images/atelier-rack.jpg'),
     alt: 'Garments on rack',
     width: 1000,
     height: 1300,
@@ -207,7 +207,7 @@ const also = [
     name: 'Style consultation',
     copy: 'A wardrobe review, honest advice, no obligation.',
     price: 'Complimentary',
-    image: '/images/fabric-rolls.jpg',
+    image: asset('/images/fabric-rolls.jpg'),
     alt: 'Fabric selection',
     width: 1000,
     height: 1250,

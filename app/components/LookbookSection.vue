@@ -105,7 +105,7 @@ const items = [
   {
     title: 'The groom’s party',
     category: 'Native',
-    image: '/images/native-duo.jpg',
+    image: asset('/images/native-duo.jpg'),
     alt: 'Two men in coordinated native outfits and caps',
     width: 1200,
     height: 900
@@ -113,7 +113,7 @@ const items = [
   {
     title: 'Ivory & silver',
     category: 'Agbada',
-    image: '/images/agbada-white.jpg',
+    image: asset('/images/agbada-white.jpg'),
     alt: 'A man wearing a white agbada with silver embroidery',
     width: 1000,
     height: 1300
@@ -121,7 +121,7 @@ const items = [
   {
     title: 'Earth & amber',
     category: 'Native',
-    image: '/images/agbada-brown.jpg',
+    image: asset('/images/agbada-brown.jpg'),
     alt: 'A man wearing a brown textured agbada',
     width: 1000,
     height: 1300
@@ -129,7 +129,7 @@ const items = [
   {
     title: 'Sunlit kaftan',
     category: 'Kaftan',
-    image: '/images/kaftan-yellow.jpg',
+    image: asset('/images/kaftan-yellow.jpg'),
     alt: 'A man wearing a yellow tailored kaftan',
     width: 1000,
     height: 1250
@@ -137,7 +137,7 @@ const items = [
   {
     title: 'Inside the workroom',
     category: 'Atelier',
-    image: '/images/atelier-rack.jpg',
+    image: asset('/images/atelier-rack.jpg'),
     alt: 'Tailored garments hanging in the workroom',
     width: 1000,
     height: 1300
@@ -145,7 +145,7 @@ const items = [
   {
     title: 'The fabric library',
     category: 'Details',
-    image: '/images/fabric-rolls.jpg',
+    image: asset('/images/fabric-rolls.jpg'),
     alt: 'Rolls of fabric in rich greens, purples and earth tones',
     width: 1000,
     height: 1250

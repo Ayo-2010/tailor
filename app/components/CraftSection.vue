@@ -6,7 +6,7 @@
           <figure class="craft__portrait plate" data-reveal>
             <div class="plate__inner">
               <img
-                src="/images/detail-cuff.jpg"
+                :src="asset('/images/detail-cuff.jpg')"
                 alt="Hands adjusting the cuff of a tailored jacket"
                 width="1000"
                 height="1250"
@@ -20,7 +20,7 @@
           <figure class="craft__swatch plate" data-reveal style="--delay: 180ms">
             <div class="plate__inner">
               <img
-                src="/images/atelier-rack.jpg"
+                :src="asset('/images/atelier-rack.jpg')"
                 alt="Garments hanging on a rail in the atelier"
                 width="1000"
                 height="1300"

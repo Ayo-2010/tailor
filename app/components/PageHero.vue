@@ -18,15 +18,15 @@
         </p>
 
         <div class="hero__actions" data-reveal style="--delay: 260ms">
-          <a class="btn" href="/visit">
+          <NuxtLink class="btn" to="/visit">
             Book a fitting
             <span class="btn__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none">
                 <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </span>
-          </a>
-          <a class="btn btn--ghost" href="/lookbook">View the lookbook</a>
+          </NuxtLink>
+          <NuxtLink class="btn btn--ghost" to="/lookbook">View the lookbook</NuxtLink>
         </div>
 
         <dl class="hero__meta" data-reveal style="--delay: 340ms">

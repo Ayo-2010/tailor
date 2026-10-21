@@ -14,15 +14,15 @@
         </p>
 
         <div class="hero__actions" data-reveal style="--delay: 260ms">
-          <a class="btn" href="/visit">
+          <NuxtLink class="btn" to="/visit">
             Visit the studio
             <span class="btn__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none">
                 <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </span>
-          </a>
-          <a class="btn btn--ghost" href="/services">What we make</a>
+          </NuxtLink>
+          <NuxtLink class="btn btn--ghost" to="/services">What we make</NuxtLink>
         </div>
 
         <div class="hero__signals" data-reveal style="--delay: 340ms">
@@ -67,7 +67,7 @@
           <div class="plate hero__main-plate">
             <div class="plate__inner">
               <img
-                src="/images/atelier-table.jpg"
+                :src="asset('/images/atelier-table.jpg')"
                 alt="A tailor's worktable with fabric, thread, chalk and a paper pattern"
                 width="1200"
                 height="900"
@@ -83,7 +83,7 @@
           <div class="plate">
             <div class="plate__inner">
               <img
-                src="/images/detail-cuff.jpg"
+                :src="asset('/images/detail-cuff.jpg')"
                 alt="Close-up of a hand-stitched buttonhole"
                 width="1000"
                 height="1250"

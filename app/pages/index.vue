@@ -17,10 +17,10 @@
         </header>
 
         <div class="teasers__grid">
-          <a
+          <NuxtLink
             v-for="(item, index) in teasers"
             :key="item.slug"
-            :href="item.slug"
+            :to="item.slug"
             class="teaser plate"
             :class="item.variant"
             data-reveal
@@ -41,7 +41,7 @@
                 </span>
               </div>
             </div>
-          </a>
+          </NuxtLink>
         </div>
       </div>
     </section>
@@ -52,7 +52,7 @@
           <figure class="cta-band__figure plate">
             <div class="plate__inner">
               <img
-                src="/images/atelier-table.jpg"
+                :src="asset('/images/atelier-table.jpg')"
                 alt="Tailor's worktable with tools and fabric"
                 width="1000"
                 height="1250"
@@ -70,14 +70,14 @@
           <p class="lede cta-band__copy" data-reveal style="--delay: 180ms">
             A garment begins with a conversation. Tell us the occasion — we'll take it from there.
           </p>
-          <a class="btn cta-band__btn" href="/visit" data-reveal style="--delay: 260ms">
+          <NuxtLink class="btn cta-band__btn" to="/visit" data-reveal style="--delay: 260ms">
             Book a fitting
             <span class="btn__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none">
                 <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </span>
-          </a>
+          </NuxtLink>
         </div>
       </div>
     </section>
@@ -85,13 +85,22 @@
 </template>
 
 <script setup lang="ts">
+useSeoMeta({
+  title: 'Washford Wears — The Tech Tailor | Lagos',
+  description: 'Bespoke native wear, agbada, kaftan, corporate and wedding ensembles, made to measure in Lagos. Book a fitting with Washford Wears.',
+  ogTitle: 'Washford Wears — The Tech Tailor',
+  ogDescription: 'Bespoke native wear, agbada, kaftan, corporate and wedding ensembles, made to measure in Lagos.',
+  ogImage: asset('/images/hero-agbada.jpg'),
+  ogType: 'website'
+})
+
 const teasers = [
   {
     slug: '/atelier',
     title: 'The Atelier',
     kicker: 'Space',
     copy: 'Where cloth meets craft. A look inside the Lagos workroom — the table, the tools, the quiet hours before a fitting.',
-    image: '/images/atelier-table.jpg',
+    image: asset('/images/atelier-table.jpg'),
     alt: 'Tailor worktable with fabric and patterns',
     variant: 'teaser--atelier'
   },
@@ -100,7 +109,7 @@ const teasers = [
     title: 'Services',
     kicker: 'Offering',
     copy: 'Agbada, kaftan, native, corporate, wedding — ten ways to be unmistakably you.',
-    image: '/images/native-duo.jpg',
+    image: asset('/images/native-duo.jpg'),
     alt: 'Two men in coordinated native outfits',
     variant: 'teaser--offering'
   },
@@ -109,7 +118,7 @@ const teasers = [
     title: 'The Process',
     kicker: 'Journey',
     copy: 'Four fittings. One signature. No guesswork, no rushed corners.',
-    image: '/images/fabric-rolls.jpg',
+    image: asset('/images/fabric-rolls.jpg'),
     alt: 'Library of colourful fabrics',
     variant: 'teaser--journey'
   },
@@ -118,7 +127,7 @@ const teasers = [
     title: 'Lookbook',
     kicker: 'Gallery',
     copy: 'Recent commissions worn in Lagos. Real life, real fit.',
-    image: '/images/agbada-white.jpg',
+    image: asset('/images/agbada-white.jpg'),
     alt: 'White agbada with silver embroidery',
     variant: 'teaser--lookbook'
   },
@@ -127,7 +136,7 @@ const teasers = [
     title: 'Pricing',
     kicker: 'Numbers',
     copy: 'Transparent starting ranges. Your final quote follows the consultation.',
-    image: '/images/detail-cuff.jpg',
+    image: asset('/images/detail-cuff.jpg'),
     alt: 'Close-up of tailored cuff detail',
     variant: 'teaser--pricing'
   },
@@ -136,7 +145,7 @@ const teasers = [
     title: 'Visit / Book',
     kicker: 'Contact',
     copy: 'Lagos studio, WhatsApp, and a form that opens a chat with your details pre-filled.',
-    image: '/images/atelier-rack.jpg',
+    image: asset('/images/atelier-rack.jpg'),
     alt: 'Garments hanging in the atelier',
     variant: 'teaser--visit'
   }

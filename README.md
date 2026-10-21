@@ -1,75 +1,57 @@
-# Nuxt Minimal Starter
+# Washford Wears
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+The site for **Washford Wears** — The Tech Tailor, Lagos. Built with Nuxt 4 and
+generated as a fully static site.
 
-## Setup
-
-Make sure to install dependencies:
+## Development
 
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
 npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+Runs on `http://localhost:3000`.
 
-Build the application for production:
+## Build
 
 ```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
+npm run build    # SSR build
+npm run generate # static site into .output/public
 ```
 
-Locally preview production build:
+## Deployment — GitHub Pages
+
+Every push to `main` runs `.github/workflows/deploy.yml`, which generates the
+site and publishes `.output/public` to GitHub Pages.
+
+- Live URL: **https://ayo-2010.github.io/tailor/**
+- Pages must be set to **Source: GitHub Actions** in
+  *Settings → Pages* (the workflow's `configure-pages` step handles this on
+  first run when the repository is public).
+
+### Base path
+
+Project sites are served from a sub-path (`/tailor/`), so the workflow builds
+with:
 
 ```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
+NUXT_APP_BASE_URL=/tailor/ npm run generate
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+That value drives `app.baseURL` (router links, `_nuxt` assets) and the
+`asset()` helper in `app/utils/asset.ts`, which prefixes images and other
+public files. Keep using `asset('/images/...')` for public images so they keep
+working under the base path.
+
+For a custom domain or a user site (`*.github.io` at the root), set
+`NUXT_APP_BASE_URL=/`.
+
+### Local check of the Pages build
+
+```bash
+# Windows PowerShell
+$env:NUXT_APP_BASE_URL='/tailor/'; npm run generate
+```
+
+Then serve `.output/public` under a `/tailor/` prefix to test the same paths
+GitHub Pages will use.

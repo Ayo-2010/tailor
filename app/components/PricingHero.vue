@@ -5,7 +5,7 @@
         <figure class="hero__main-figure plate">
           <div class="plate__inner">
             <img
-              src="/images/detail-cuff.jpg"
+              :src="asset('/images/detail-cuff.jpg')"
               alt="Close-up of hands fastening a tailored cuff"
               width="1000"
               height="1250"
@@ -19,7 +19,7 @@
         <figure class="hero__detail-figure plate" data-reveal style="--delay: 280ms">
           <div class="plate__inner">
             <img
-              src="/images/fabric-rolls.jpg"
+              :src="asset('/images/fabric-rolls.jpg')"
               alt="Rolls of fabric in rich colours"
               width="1000"
               height="1250"
@@ -67,12 +67,12 @@
                   <span class="hero__tier-price">{{ tier.price }}</span>
                 </div>
               </div>
-              <a :href="item.href" class="hero__highlight-link link-line">
+              <NuxtLink :to="item.href" class="hero__highlight-link link-line">
                 View details
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
-              </a>
+              </NuxtLink>
             </div>
           </div>
         </div>
@@ -83,14 +83,14 @@
             <strong>Every commission includes:</strong> private measurement, fittings & alterations,
             hand-finishing, final press, garment bag and careful delivery.
           </p>
-          <a class="btn" href="/visit">
+          <NuxtLink class="btn" to="/visit">
             Get a precise quote
             <span class="btn__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none">
                 <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </span>
-          </a>
+          </NuxtLink>
         </div>
       </div>
     </div>

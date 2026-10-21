@@ -47,7 +47,7 @@
           <div class="plate hero__main-plate">
             <div class="plate__inner">
               <img
-                src="/images/hero-agbada.jpg"
+                :src="asset('/images/hero-agbada.jpg')"
                 alt="A man wearing a hand-embroidered burgundy agbada with a matching fila"
                 width="1200"
                 height="1600"
@@ -63,7 +63,7 @@
           <div class="plate">
             <div class="plate__inner">
               <img
-                src="/images/detail-cuff.jpg"
+                :src="asset('/images/detail-cuff.jpg')"
                 alt="Close-up of hands fastening a tailored cuff"
                 width="1000"
                 height="1250"
